@@ -435,7 +435,7 @@ The build's last act, after the report is delivered. A room without its custodia
 **The artifacts.** The room's `_custodian/` already carries its own README, installed with the folder at Pass 7. The handover adds the runnable set, the same in every route:
 
 - **`_custodian/daily_prompt.md`** and **`_custodian/monthly_prompt.md`** — the package's `custodian/` briefs copied in with `<room path>` **and `<package path>`** filled: the briefs run from the room, but the gates they invoke live in the package clone, so the scheduled account needs read access to both. Re-running the handover refreshes them.
-- **`_custodian/run_daily.bat`** and **`_custodian/run_monthly.bat`** — the launchers: change directory to the room, pipe the brief into a headless agent (`claude -p`), append the transcript to `_custodian/logs/`.
+- **`_custodian/run_daily.bat`** and **`_custodian/run_monthly.bat`** — the launchers: the package's `custodian/` templates copied in with `<room path>` filled, the same motion as the briefs. Each changes directory to the room, pipes its brief into a headless agent (`claude -p`), and appends the transcript to `_custodian/logs/`.
 - **Schedules:** the daily is the one to register (`/SC DAILY /ST 23:00`, or `/SC ONLOGON` for a machine that sleeps). The monthly is optional to schedule (`/SC MONTHLY /D 1`) — its pass produces the review packet and changes nothing, so it may equally run on demand when the morning report notes it is due; the rulings are always a session with the owner.
 
 **Two things an unattended run needs pinned:**
@@ -452,7 +452,7 @@ Schedule:  once daily (~11pm local), after the day's filing.
 Account:   a service account with full read/write on the room folder and
            read access to the organizer package clone — nothing else. No
            interactive login required.
-Job:       run _custodian\run_daily.bat daily (generated at handover — it
+Job:       run _custodian\run_daily.bat daily (installed at handover — it
            pipes _custodian\daily_prompt.md into the agent CLI, headless).
            Optionally also _custodian\run_monthly.bat on the 1st — the
            monthly review packet; a human rules on it, the job just writes it.
